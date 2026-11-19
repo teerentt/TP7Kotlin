@@ -6,15 +6,15 @@
     <group android:checkableBehavior="single">
         <item
             android:id="@+id/nav_home"
-            android:icon="@drawable/ic_menu_camera"
+            android:icon="@drawable/baseline_home_24"
             android:title="@string/menu_home" />
         <item
             android:id="@+id/nav_liste"
-            android:icon="@drawable/ic_menu_gallery"
+            android:icon="@drawable/baseline_format_list_bulleted_24"
             android:title="@string/menu_liste" />
         <item
             android:id="@+id/nav_ajout"
-            android:icon="@drawable/ic_menu_slideshow"
+            android:icon="@drawable/baseline_add_24"
             android:title="@string/menu_ajout" />
     </group>
 </menu>
