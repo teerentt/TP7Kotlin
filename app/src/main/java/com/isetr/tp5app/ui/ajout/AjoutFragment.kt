@@ -32,7 +32,6 @@ class AjoutFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-
         _binding = FragmentAjoutBinding.inflate(inflater, container, false)
         val root: View = binding.root
 

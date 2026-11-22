@@ -14,4 +14,5 @@ class EtudiantApplication: Application() {
     val repository by lazy{
         EtudiantRepository(database.etudiantDao())
     }
+
 }

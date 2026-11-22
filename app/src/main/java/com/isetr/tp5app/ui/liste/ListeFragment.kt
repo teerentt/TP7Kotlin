@@ -8,6 +8,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
+import androidx.lifecycle.Observer
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -115,5 +116,31 @@ class ListeFragment : Fragment() {
         etudiantViewModel.allEtudiants.observe(viewLifecycleOwner) { nouvelleListe ->
             etudiantAdapter.updateList(nouvelleListe)
         }
+    }
+    private fun observeLiveData() {
+        //Observation des données (recycle view)
+        etudiantViewModel.allEtudiants.observe(viewLifecycleOwner, Observer { etudiants ->
+            etudiantAdapter.updateList(etudiants)
+            //si on a des données, on affiche la liste et on masque le texte d'erreur
+            if (etudiants.isNotEmpty()) {
+                binding.recycleView.visibility = View.VISIBLE
+                binding.textError.visibility = View.GONE
+            } else if (etudiantViewModel.errorMessage.value == null) {
+                //si la liste est vide, affiche le message "aucun etudiant trouve "
+                binding.textError.text = "Aucun etudiant trouve"
+                binding.textError.visibility = View.VISIBLE
+                binding.recycleView.visibility = View.GONE
+            }
+        })
+        //observation des erreurs
+        etudiantViewModel.errorMessage.observe(viewLifecycleOwner, Observer { errorMessage ->
+            if (errorMessage != null) {
+                binding.textError.text = errorMessage
+                binding.textError.visibility = View.VISIBLE
+                binding.recycleView.visibility = View.GONE
+            } else {
+                binding.textError.visibility = View.GONE
+            }
+        })
     }
 }

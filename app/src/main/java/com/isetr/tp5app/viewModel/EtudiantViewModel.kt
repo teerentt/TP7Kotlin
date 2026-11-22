@@ -24,7 +24,7 @@ class EtudiantViewModel(private val repository: EtudiantRepository) : ViewModel(
         _selectedEtudiant.value = etudiant
     }
 
-    fun insertEtudiant(etudiant: Etudiant) = viewModelScope.launch {
+    fun insertEtudiant(etudiant: Etudiant) =  viewModelScope.launch(Dispatchers.IO) {
         repository.insert(etudiant)
     }
 
